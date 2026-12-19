@@ -1,0 +1,286 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+
+@import "tailwindcss";
+
+/* =========================================
+   SMARTFLEX — GLOBAL DESIGN SYSTEM
+========================================= */
+
+:root {
+  /* Typography */
+  font-family: "Inter", sans-serif;
+
+  --sf-font-heading: "Plus Jakarta Sans", sans-serif;
+  --sf-font-body: "Inter", sans-serif;
+
+  /* Brand colours */
+  --sf-primary: #1d4ed8;
+  --sf-primary-dark: #1e40af;
+  --sf-primary-light: #eff6ff;
+
+  --sf-accent: #06b6d4;
+  --sf-accent-light: #ecfeff;
+
+  /* Surfaces */
+  --sf-background: #f8fafc;
+  --sf-surface: #ffffff;
+  --sf-surface-muted: #f1f5f9;
+
+  /* Text */
+  --sf-text-primary: #0f172a;
+  --sf-text-secondary: #475569;
+  --sf-text-muted: #94a3b8;
+
+  /* Borders */
+  --sf-border: #e2e8f0;
+
+  /* Status */
+  --sf-success: #059669;
+  --sf-warning: #d97706;
+  --sf-danger: #dc2626;
+
+  /* Radius */
+  --sf-radius-sm: 8px;
+  --sf-radius-md: 12px;
+  --sf-radius-lg: 18px;
+  --sf-radius-xl: 24px;
+
+  /* Shadows */
+  --sf-shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.04);
+  --sf-shadow-md: 0 8px 24px rgba(15, 23, 42, 0.06);
+  --sf-shadow-lg: 0 18px 45px rgba(15, 23, 42, 0.09);
+
+  /* Motion */
+  --sf-transition: 220ms ease;
+}
+
+/* =========================================
+   RESET & BASE
+========================================= */
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 90px;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  background: var(--sf-background);
+  color: var(--sf-text-primary);
+  font-family: var(--sf-font-body);
+  font-size: 16px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin-top: 0;
+  font-family: var(--sf-font-heading);
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+  color: var(--sf-text-primary);
+}
+
+p {
+  margin-top: 0;
+}
+
+/* =========================================
+   SELECTION & ACCESSIBILITY
+========================================= */
+
+::selection {
+  background: #dbeafe;
+  color: #1e3a8a;
+}
+
+:focus-visible {
+  outline: 3px solid rgba(6, 182, 212, 0.65);
+  outline-offset: 3px;
+}
+
+/* =========================================
+   SMARTFLEX BUTTON
+========================================= */
+
+.sf-button {
+  display: inline-flex;
+  min-height: 46px;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 12px 22px;
+
+  border: 1px solid var(--sf-primary);
+  border-radius: var(--sf-radius-md);
+
+  background: var(--sf-primary);
+  color: #ffffff;
+
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+
+  box-shadow: 0 4px 12px rgba(29, 78, 216, 0.16);
+
+  transition:
+    background var(--sf-transition),
+    border-color var(--sf-transition),
+    box-shadow var(--sf-transition),
+    transform var(--sf-transition);
+}
+
+.sf-button:hover {
+  background: var(--sf-primary-dark);
+  border-color: var(--sf-primary-dark);
+  box-shadow: 0 7px 18px rgba(29, 78, 216, 0.22);
+  transform: translateY(-2px);
+}
+
+.sf-button:active {
+  transform: translateY(0);
+}
+
+/* =========================================
+   SMARTFLEX CARD
+========================================= */
+
+.sf-card {
+  border: 1px solid var(--sf-border);
+  border-radius: var(--sf-radius-lg);
+  background: var(--sf-surface);
+  box-shadow: var(--sf-shadow-sm);
+
+  transition:
+    border-color var(--sf-transition),
+    box-shadow var(--sf-transition),
+    transform var(--sf-transition);
+}
+
+.sf-card:hover {
+  border-color: #cbd5e1;
+  box-shadow: var(--sf-shadow-md);
+}
+
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes sf-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes sf-soft-scale {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.sf-animate-fade-up {
+  animation: sf-fade-up 650ms ease both;
+}
+
+.sf-animate-soft-scale {
+  animation: sf-soft-scale 700ms ease both;
+}
+
+/* =========================================
+   SCROLLBAR
+========================================= */
+
+::-webkit-scrollbar {
+  width: 9px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 2px solid #f1f5f9;
+  border-radius: 20px;
+  background: #cbd5e1;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* =========================================
+   RESPONSIVE & REDUCED MOTION
+========================================= */
+
+@media (max-width: 640px) {
+  body {
+    font-size: 15px;
+  }
+
+  .sf-button {
+    min-height: 44px;
+    padding: 11px 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

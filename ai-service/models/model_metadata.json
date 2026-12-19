@@ -1,0 +1,10 @@
+{
+  "model_version": "demo-rf-v1-20261216",
+  "is_demo": true,
+  "trained_at": "2026-12-16T10:23:12.038695+00:00",
+  "dataset_rows": 300,
+  "metrics": {
+    "accuracy": 1.0
+  },
+  "limitations": "Demonstration model trained on synthetic demo data only. Not a medical diagnosis and not clinically validated."
+}

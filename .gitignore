@@ -1,0 +1,11 @@
+node_modules/
+dist/
+.env
+*.local
+__pycache__/
+venv/
+.venv/
+*.pyc
+.DS_Store
+desktop.ini
+*.log
